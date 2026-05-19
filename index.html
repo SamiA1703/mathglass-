@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>✨ MathGlass</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="app">
+
+<header class="glass hdr">
+<div class="logo"><span class="li">∑</span><div><h1>MathGlass</h1><p class="tg">Solve · Explain · Remember</p></div></div>
+<div class="ha">
+<button class="ib" onclick="History.toggle()">🕐<span class="bdg" id="hb">0</span></button>
+<button class="ib" onclick="Themes.toggle()" id="themeBtn">🌙</button>
+</div>
+</header>
+
+<div class="drawer glass" id="drawer">
+<div class="dh"><h3>📜 History</h3><div><button onclick="History.csv()">📥</button><button onclick="History.clear()">🗑️</button><button onclick="History.toggle()">✕</button></div></div>
+<div id="histList" class="hl"></div>
+</div>
+
+<nav class="glass tabs">
+<button class="tb active" data-t="basic">🧮 Basic</button>
+<button class="tb" data-t="algebra">📐 Algebra</button>
+<button class="tb" data-t="frac">🍕 Fractions</button>
+<button class="tb" data-t="geo">📏 Geometry</button>
+<button class="tb" data-t="pct">💯 Percent</button>
+<button class="tb" data-t="pow">⚡ Powers</button>
+<button class="tb" data-t="trig">📐 Trig</button>
+<button class="tb" data-t="calc">∫ Calculus</button>
+<button class="tb" data-t="graph">📈 Graph</button>
+<button class="tb" data-t="stat">📊 Stats</button>
+<button class="tb" data-t="matrix">🔢 Matrix</button>
+<button class="tb" data-t="conv">🔄 Convert</button>
+<button class="tb" data-t="numth">🔍 Number</button>
+</nav>
+
+
+<section class="pnl glass on" id="p-basic">
+<h2>🧮 Universal Calculator</h2>
+<p class="ds">Any expression — sqrt, ^, !, %, trig, log, abs etc.</p>
+<div class="ir"><input id="bx" class="gi" placeholder="e.g. sqrt(144)+5**2 or 20% of 350"><button class="btn" onclick="calcBasic()">= Solve</button></div>
+<div class="ch">
+<button onclick="bi('sqrt(')">√</button><button onclick="bi('**')">^</button>
+<button onclick="bi('*')">×</button><button onclick="bi('/')">÷</button>
+<button onclick="bi('(')">(</button><button onclick="bi(')')">)</button>
+<button onclick="bi('Math.PI')">π</button><button onclick="bi('Math.E')">e</button>
+<button onclick="bi('!')">!</button><button onclick="bi('sin(')">sin</button>
+<button onclick="bi('cos(')">cos</button><button onclick="bi('tan(')">tan</button>
+<button onclick="bi('log(')">log</button><button onclick="bi('abs(')">|x|</button>
+<button onclick="bi(' % ')">mod</button>
+</div>
+<div id="r-basic" class="rz"></div>
+</section>
+
+<section class="pnl glass" id="p-algebra">
+<h2>📐 Algebra Solver</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'al','al1')">Linear</button>
+<button class="sb" onclick="swSub(this,'al','al2')">Quadratic</button>
+<button class="sb" onclick="swSub(this,'al','al3')">Cubic</button>
+<button class="sb" onclick="swSub(this,'al','al4')">System 2×2</button>
+<button class="sb" onclick="swSub(this,'al','al5')">Inequality</button>
+</div>
+<div class="sp" id="al-al1">
+<h3>ax + b = c</h3>
+<div class="fl"><input type="number" id="la" class="si" placeholder="a"><span>x +</span><input type="number" id="lb" class="si" placeholder="b"><span>=</span><input type="number" id="lc" class="si" placeholder="c"></div>
+<button class="btn" onclick="Algebra.linear()">Solve</button>
+<div id="r-lin" class="rz"></div>
+</div>
+<div class="sp hd" id="al-al2">
+<h3>ax² + bx + c = 0</h3>
+<div class="fl"><input type="number" id="qa" class="si" placeholder="a"><span>x² +</span><input type="number" id="qb" class="si" placeholder="b"><span>x +</span><input type="number" id="qc" class="si" placeholder="c"><span>= 0</span></div>
+<button class="btn" onclick="Algebra.quadratic()">Solve</button>
+<div id="r-quad" class="rz"></div>
+</div>
+<div class="sp hd" id="al-al3">
+<h3>ax³ + bx² + cx + d = 0</h3>
+<div class="fl"><input type="number" id="cba" class="si" placeholder="a"><span>x³+</span><input type="number" id="cbb" class="si" placeholder="b"><span>x²+</span><input type="number" id="cbc" class="si" placeholder="c"><span>x+</span><input type="number" id="cbd" class="si" placeholder="d"><span>=0</span></div>
+<button class="btn" onclick="Algebra.cubic()">Solve</button>
+<div id="r-cub" class="rz"></div>
+</div>
+<div class="sp hd" id="al-al4">
+<h3>System of 2 Equations</h3>
+<div class="fl"><input type="number" id="s1a" class="si" placeholder="a₁"><span>x +</span><input type="number" id="s1b" class="si" placeholder="b₁"><span>y =</span><input type="number" id="s1c" class="si" placeholder="c₁"></div>
+<div class="fl"><input type="number" id="s2a" class="si" placeholder="a₂"><span>x +</span><input type="number" id="s2b" class="si" placeholder="b₂"><span>y =</span><input type="number" id="s2c" class="si" placeholder="c₂"></div>
+<button class="btn" onclick="Algebra.system()">Solve</button>
+<div id="r-sys" class="rz"></div>
+</div>
+<div class="sp hd" id="al-al5">
+<h3>ax + b ▷ c</h3>
+<div class="fl"><input type="number" id="ia" class="si" placeholder="a"><span>x +</span><input type="number" id="ibb" class="si" placeholder="b"><select id="iop" class="si"><option>></option><option>>=</option><option><</option><option><=</option></select><input type="number" id="ic" class="si" placeholder="c"></div>
+<button class="btn" onclick="Algebra.inequality()">Solve</button>
+<div id="r-ineq" class="rz"></div>
+</div>
+</section>
+
+<section class="pnl glass" id="p-frac">
+<h2>🍕 Fractions</h2>
+<div class="frow">
+<div class="fbx"><input type="number" id="fn1" class="fi" placeholder="num"><div class="fbar"></div><input type="number" id="fd1" class="fi" placeholder="den"></div>
+<select id="fop" class="ops"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+<div class="fbx"><input type="number" id="fn2" class="fi" placeholder="num"><div class="fbar"></div><input type="number" id="fd2" class="fi" placeholder="den"></div>
+</div>
+<button class="btn" onclick="solveFraction()">Solve</button>
+<div id="r-frac" class="rz"></div>
+</section>
+
+
+<section class="pnl glass" id="p-geo">
+<h2>📏 Geometry</h2>
+<div class="ir"><select id="gsh" class="gi" onchange="geoFields()">
+<option value="circle">🔵 Circle</option><option value="rectangle">🟦 Rectangle</option>
+<option value="triangle">🔺 Triangle</option><option value="sphere">🌍 Sphere</option>
+<option value="cylinder">🥫 Cylinder</option><option value="cone">🍦 Cone</option>
+<option value="trapezoid">⏢ Trapezoid</option><option value="ellipse">🥚 Ellipse</option>
+</select></div>
+<div id="gfi"></div>
+<button class="btn" onclick="solveGeo()">Calculate</button>
+<div id="r-geo" class="rz"></div>
+</section>
+
+<section class="pnl glass" id="p-pct">
+<h2>💯 Percentage</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'pc','pc1')">X% of Y</button>
+<button class="sb" onclick="swSub(this,'pc','pc2')">X is ?%</button>
+<button class="sb" onclick="swSub(this,'pc','pc3')">% Change</button>
+<button class="sb" onclick="swSub(this,'pc','pc4')">Inc/Dec</button>
+<button class="sb" onclick="swSub(this,'pc','pc5')">💰 Tip</button>
+</div>
+<div class="sp" id="pc-pc1"><div class="fl"><span>What is</span><input type="number" id="p1a" class="si" placeholder="%"><span>% of</span><input type="number" id="p1b" class="si" placeholder="num"></div><button class="btn" onclick="pctOf()">Solve</button><div id="r-pc1" class="rz"></div></div>
+<div class="sp hd" id="pc-pc2"><div class="fl"><input type="number" id="p2a" class="si" placeholder="part"><span>is what % of</span><input type="number" id="p2b" class="si" placeholder="whole"></div><button class="btn" onclick="pctIs()">Solve</button><div id="r-pc2" class="rz"></div></div>
+<div class="sp hd" id="pc-pc3"><div class="fl"><span>From</span><input type="number" id="p3a" class="si" placeholder="old"><span>to</span><input type="number" id="p3b" class="si" placeholder="new"></div><button class="btn" onclick="pctChg()">Solve</button><div id="r-pc3" class="rz"></div></div>
+<div class="sp hd" id="pc-pc4"><div class="fl"><input type="number" id="p4a" class="si" placeholder="value"><select id="p4op" class="si"><option value="i">Increase</option><option value="d">Decrease</option></select><input type="number" id="p4b" class="si" placeholder="%"><span>%</span></div><button class="btn" onclick="pctIncDec()">Solve</button><div id="r-pc4" class="rz"></div></div>
+<div class="sp hd" id="pc-pc5"><div class="fl"><span>Bill $</span><input type="number" id="p5a" class="si" placeholder="bill"><span>Tip</span><input type="number" id="p5b" class="si" placeholder="%" value="18"><span>% Split</span><input type="number" id="p5c" class="si" placeholder="ppl" value="1"></div><button class="btn" onclick="pctTip()">Solve</button><div id="r-pc5" class="rz"></div></div>
+</section>
+
+<section class="pnl glass" id="p-pow">
+<h2>⚡ Powers, Roots & Logs</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'pw','pw1')">xⁿ</button>
+<button class="sb" onclick="swSub(this,'pw','pw2')">ⁿ√x</button>
+<button class="sb" onclick="swSub(this,'pw','pw3')">Log</button>
+<button class="sb" onclick="swSub(this,'pw','pw4')">n!</button>
+<button class="sb" onclick="swSub(this,'pw','pw5')">GCD/LCM</button>
+</div>
+<div class="sp" id="pw-pw1"><div class="fl"><input type="number" id="pw1a" class="si" placeholder="base"><span>^</span><input type="number" id="pw1b" class="si" placeholder="exp"></div><button class="btn" onclick="solvePow()">Solve</button><div id="r-pw1" class="rz"></div></div>
+<div class="sp hd" id="pw-pw2"><div class="fl"><input type="number" id="pw2a" class="si" placeholder="n" value="2"><span>√</span><input type="number" id="pw2b" class="si" placeholder="number"></div><button class="btn" onclick="solveRoot()">Solve</button><div id="r-pw2" class="rz"></div></div>
+<div class="sp hd" id="pw-pw3"><div class="fl"><span>log base</span><input type="number" id="pw3a" class="si" placeholder="base" value="10"><span>of</span><input type="number" id="pw3b" class="si" placeholder="num"></div><button class="btn" onclick="solveLog()">Solve</button><div id="r-pw3" class="rz"></div></div>
+<div class="sp hd" id="pw-pw4"><div class="fl"><input type="number" id="pw4a" class="si" placeholder="n"><span>!</span></div><button class="btn" onclick="solveFact()">Solve</button><div id="r-pw4" class="rz"></div></div>
+<div class="sp hd" id="pw-pw5"><div class="fl"><input type="number" id="pw5a" class="si" placeholder="a"><span>&</span><input type="number" id="pw5b" class="si" placeholder="b"></div><button class="btn" onclick="solveGcdLcm()">GCD & LCM</button><div id="r-pw5" class="rz"></div></div>
+</section>
+
+<section class="pnl glass" id="p-trig">
+<h2>📐 Trigonometry</h2>
+<div class="fl">
+<select id="tfn" class="gi"><option>sin</option><option>cos</option><option>tan</option><option>asin</option><option>acos</option><option>atan</option><option>sec</option><option>csc</option><option>cot</option></select>
+<span>(</span><input type="number" id="tv" class="si" placeholder="value"><span>)</span>
+<select id="tu" class="si"><option value="deg">Deg</option><option value="rad">Rad</option></select>
+</div>
+<button class="btn" onclick="solveTrig()">Solve</button>
+<div id="r-trig" class="rz"></div>
+</section>
+
+<section class="pnl glass" id="p-calc">
+<h2>∫ Calculus</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'cl','cl1')">d/dx</button>
+<button class="sb" onclick="swSub(this,'cl','cl2')">∫ dx</button>
+<button class="sb" onclick="swSub(this,'cl','cl3')">Definite ∫</button>
+<button class="sb" onclick="swSub(this,'cl','cl4')">Limit</button>
+</div>
+<div class="sp" id="cl-cl1"><h3>d/dx [ax^n]</h3><div class="fl"><input type="number" id="dca" class="si" placeholder="a" value="1"><span>x^</span><input type="number" id="dcn" class="si" placeholder="n"></div><button class="btn" onclick="Calculus.derivative()">Solve</button><div id="r-cl1" class="rz"></div></div>
+<div class="sp hd" id="cl-cl2"><h3>∫ ax^n dx</h3><div class="fl"><span>∫</span><input type="number" id="ica" class="si" placeholder="a" value="1"><span>x^</span><input type="number" id="icn" class="si" placeholder="n"><span>dx</span></div><button class="btn" onclick="Calculus.integral()">Solve</button><div id="r-cl2" class="rz"></div></div>
+<div class="sp hd" id="cl-cl3"><h3>∫[a,b] f(x) dx</h3><div class="fl"><span>∫ from</span><input type="number" id="dfia" class="si" value="0"><span>to</span><input type="number" id="dfib" class="si" value="1"></div><div class="ir"><input id="dfix" class="gi" placeholder="f(x) e.g. x**2+sin(x)"></div><button class="btn" onclick="Calculus.definite()">Solve</button><div id="r-cl3" class="rz"></div></div>
+<div class="sp hd" id="cl-cl4"><h3>lim x→c f(x)</h3><div class="fl"><span>lim x→</span><input type="number" id="lmc" class="si" value="0"></div><div class="ir"><input id="lmx" class="gi" placeholder="f(x) e.g. sin(x)/x"></div><button class="btn" onclick="Calculus.limit()">Solve</button><div id="r-cl4" class="rz"></div></div>
+</section>
+
+<section class="pnl glass" id="p-graph">
+<h2>📈 Function Grapher</h2>
+<div id="gfl"><div class="gfr"><span class="gfd" style="background:#e91e63"></span><span>y =</span><input class="gi gfin" value="x**2" placeholder="x**2"><button class="gfx" onclick="Grapher.removeFn(this)">✕</button></div></div>
+<div class="fl" style="margin-top:6px"><button class="obtn" onclick="Grapher.addFn()">+ Add</button><button class="btn" onclick="Grapher.draw()">Graph</button></div>
+<div class="ch" style="margin:8px 0">
+<button onclick="Grapher.quick('x**2')">x²</button><button onclick="Grapher.quick('sin(x)')">sin</button>
+<button onclick="Grapher.quick('cos(x)')">cos</button><button onclick="Grapher.quick('tan(x)')">tan</button>
+<button onclick="Grapher.quick('1/x')">1/x</button><button onclick="Grapher.quick('sqrt(x)')">√x</button>
+<button onclick="Grapher.quick('abs(x)')">|x|</button><button onclick="Grapher.quick('log(x)')">ln</button>
+<button onclick="Grapher.quick('2**x')">2ˣ</button><button onclick="Grapher.quick('x**3-3*x')">x³-3x</button>
+</div>
+<div class="cw"><canvas id="gcv" width="720" height="440"></canvas><div id="gcc" class="gcc">x:0 y:0</div></div>
+<div class="fl" style="margin:6px 0"><button class="obtn" onclick="Grapher.zoom(0.7)">🔍+</button><button class="obtn" onclick="Grapher.zoom(1.4)">🔍−</button><button class="obtn" onclick="Grapher.reset()">🔄</button></div>
+<div id="r-graph" class="rz"></div>
+</section>
+
+<section class="pnl glass" id="p-stat">
+<h2>📊 Statistics & Probability</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'st','st1')">📊 Descriptive</button>
+<button class="sb" onclick="swSub(this,'st','st2')">🎲 Probability</button>
+<button class="sb" onclick="swSub(this,'st','st3')">📈 Regression</button>
+<button class="sb" onclick="swSub(this,'st','st4')">🔔 Z-Score</button>
+</div>
+<div class="sp" id="st-st1">
+<p class="ds">Numbers separated by commas</p>
+<div class="ir"><input id="sdt" class="gi" value="12,15,18,22,25,30,35"><button class="btn" onclick="Stats.descriptive()">Analyze</button></div>
+<div class="ch"><button onclick="Stats.loadSample('test')">📝 Scores</button><button onclick="Stats.loadSample('ages')">👥 Ages</button><button onclick="Stats.loadSample('dice')">🎲 Dice</button></div>
+<div id="r-st1" class="rz"></div>
+<div class="cw"><canvas id="scv" width="660" height="260"></canvas></div>
+<div class="cw"><canvas id="bxcv" width="660" height="150"></canvas></div>
+</div>
+<div class="sp hd" id="st-st2">
+<div class="sn"><button class="sb on" onclick="swSub(this,'pr','pr1')">nCr/nPr</button><button class="sb" onclick="swSub(this,'pr','pr2')">Binomial</button><button class="sb" onclick="swSub(this,'pr','pr3')">Basic P</button></div>
+<div class="sp" id="pr-pr1"><div class="fl"><span>n=</span><input type="number" id="prn" class="si"><span>r=</span><input type="number" id="prr" class="si"></div><div class="fl"><button class="btn" onclick="Stats.nCr()">nCr</button><button class="btn" onclick="Stats.nPr()">nPr</button></div><div id="r-pr1" class="rz"></div></div>
+<div class="sp hd" id="pr-pr2"><div class="fl"><span>n=</span><input type="number" id="bnn" class="si"><span>k=</span><input type="number" id="bkk" class="si"><span>p=</span><input type="number" id="bpp" class="si" value="0.5" step=".01"></div><button class="btn" onclick="Stats.binomial()">Solve</button><div id="r-pr2" class="rz"></div><div class="cw"><canvas id="bncv" width="660" height="220"></canvas></div></div>
+<div class="sp hd" id="pr-pr3"><div class="fl"><span>Fav:</span><input type="number" id="pfa" class="si"><span>Total:</span><input type="number" id="pfb" class="si"></div><button class="btn" onclick="Stats.basicProb()">Solve</button><div id="r-pr3" class="rz"></div></div>
+</div>
+<div class="sp hd" id="st-st3"><p class="ds">x and y (comma separated, same count)</p><div class="lb"><label>X:</label><input id="rgx" class="gi" value="1,2,3,4,5"></div><div class="lb"><label>Y:</label><input id="rgy" class="gi" value="2.1,3.9,6.2,7.8,10.1"></div><button class="btn" onclick="Stats.regression()">Solve</button><div id="r-st3" class="rz"></div><div class="cw"><canvas id="rcv" width="660" height="300"></canvas></div></div>
+<div class="sp hd" id="st-st4"><div class="fl"><span>x=</span><input type="number" id="zx" class="si"><span>μ=</span><input type="number" id="zmm" class="si"><span>σ=</span><input type="number" id="zss" class="si"></div><button class="btn" onclick="Stats.zScore()">Solve</button><div id="r-st4" class="rz"></div><div class="cw"><canvas id="ncv" width="660" height="240"></canvas></div></div>
+</section>
+
+<section class="pnl glass" id="p-matrix">
+<h2>🔢 Matrix Calculator</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'mx','mx1')">Single</button>
+<button class="sb" onclick="swSub(this,'mx','mx2')">Two Matrices</button>
+</div>
+<div class="sp" id="mx-mx1">
+<div class="fl"><span>Size:</span><select id="mr1" class="si" onchange="Matrix.build('A')"><option>2</option><option>3</option><option>4</option></select><span>×</span><select id="mc1" class="si" onchange="Matrix.build('A')"><option>2</option><option>3</option><option>4</option></select><button class="obtn" onclick="Matrix.random('A')">🎲</button><button class="obtn" onclick="Matrix.identity('A')">I</button></div>
+<div id="mt-A" class="mg"></div>
+<div class="fl" style="flex-wrap:wrap;gap:6px;margin:8px 0">
+<button class="btn" onclick="Matrix.det()">Det</button>
+<button class="btn" onclick="Matrix.transpose()">Aᵀ</button>
+<button class="btn" onclick="Matrix.inverse()">A⁻¹</button>
+<button class="btn" onclick="Matrix.trace()">Trace</button>
+<button class="btn" onclick="Matrix.rref()">RREF</button>
+</div>
+<div id="r-mx1" class="rz"></div>
+</div>
+<div class="sp hd" id="mx-mx2">
+<div class="tmw">
+<div class="mhl"><h4>A</h4><div class="fl"><select id="m2ar" class="si" onchange="Matrix.build('A2')"><option>2</option><option>3</option></select><span>×</span><select id="m2ac" class="si" onchange="Matrix.build('A2')"><option>2</option><option>3</option></select><button class="obtn" onclick="Matrix.random('A2')">🎲</button></div><div id="mt-A2" class="mg"></div></div>
+<div class="mhl"><h4>B</h4><div class="fl"><select id="m2br" class="si" onchange="Matrix.build('B')"><option>2</option><option>3</option></select><span>×</span><select id="m2bc" class="si" onchange="Matrix.build('B')"><option>2</option><option>3</option></select><button class="obtn" onclick="Matrix.random('B')">🎲</button></div><div id="mt-B" class="mg"></div></div>
+</div>
+<div class="fl" style="gap:6px;margin:8px 0"><button class="btn" onclick="Matrix.operate('+')">A+B</button><button class="btn" onclick="Matrix.operate('-')">A−B</button><button class="btn" onclick="Matrix.operate('*')">A×B</button></div>
+<div id="r-mx2" class="rz"></div>
+</div>
+</section>
+<section class="pnl glass" id="p-conv">
+<h2>🔄 Unit Converter</h2>
+<div class="ch ccats">
+<button class="on" onclick="Converter.setCategory(this,'length')">📏 Length</button>
+<button onclick="Converter.setCategory(this,'weight')">⚖️ Weight</button>
+<button onclick="Converter.setCategory(this,'temperature')">🌡️ Temp</button>
+<button onclick="Converter.setCategory(this,'area')">📐 Area</button>
+<button onclick="Converter.setCategory(this,'volume')">🧪 Vol</button>
+<button onclick="Converter.setCategory(this,'speed')">🚀 Speed</button>
+<button onclick="Converter.setCategory(this,'time')">⏰ Time</button>
+<button onclick="Converter.setCategory(this,'data')">💾 Data</button>
+<button onclick="Converter.setCategory(this,'energy')">⚡ Energy</button>
+</div>
+<div class="cvb glass">
+<div class="cvl"><input type="number" id="cvi" class="gi" placeholder="Value" oninput="Converter.convert()"><select id="cvf" class="gi" onchange="Converter.convert()"></select></div>
+<div class="cva" onclick="Converter.swap()">⇅</div>
+<div class="cvl"><input type="number" id="cvo" class="gi" readonly><select id="cvt" class="gi" onchange="Converter.convert()"></select></div>
+</div>
+<div id="r-conv" class="rz"></div>
+<div id="cvtbl" class="cvtbl"></div>
+</section>
+
+<!-- ══ NUMBER THEORY ══ -->
+<section class="pnl glass" id="p-numth">
+<h2>🔍 Number Theory</h2>
+<div class="sn">
+<button class="sb on" onclick="swSub(this,'nm','nm1')">Prime</button>
+<button class="sb" onclick="swSub(this,'nm','nm2')">Factorize</button>
+<button class="sb" onclick="swSub(this,'nm','nm3')">Base</button>
+<button class="sb" onclick="swSub(this,'nm','nm4')">Fibonacci</button>
+</div>
+<div class="sp" id="nm-nm1"><div class="fl"><input type="number" id="npn" class="si" placeholder="number"></div><button class="btn" onclick="checkPrime()">Check</button><div id="r-nm1" class="rz"></div></div>
+<div class="sp hd" id="nm-nm2"><div class="fl"><input type="number" id="nfn" class="si" placeholder="number"></div><button class="btn" onclick="factorize()">Factorize</button><div id="r-nm2" class="rz"></div></div>
+<div class="sp hd" id="nm-nm3"><div class="fl"><input type="text" id="nbv" class="gi" placeholder="number"><span>base</span><input type="number" id="nbf" class="si" value="10"><span>→</span><input type="number" id="nbt" class="si" value="2"></div><button class="btn" onclick="baseConvert()">Convert</button><div id="r-nm3" class="rz"></div></div>
+<div class="sp hd" id="nm-nm4"><div class="fl"><span>First</span><input type="number" id="fibn" class="si" value="10"><span>Fibonacci</span></div><button class="btn" onclick="genFib()">Generate</button><div id="r-nm4" class="rz"></div></div>
+</section>
+
+<footer class="glass ft"><p>MathGlass ✨ Solve · Explain · Remember</p></footer>
+</div>
+
+<script src="core/parser.js"></script>
+<script src="core/history.js"></script>
+<script src="core/algebra.js"></script>
+<script src="core/calculus.js"></script>
+<script src="core/statistics.js"></script>
+<script src="core/matrix.js"></script>
+<script src="ui/themes.js"></script>
+<script src="ui/grapher.js"></script>
+<script src="ui/unitConverter.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
